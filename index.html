@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Valentine 💖</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: "Poppins", Arial, sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .page {
+      display: none;
+      padding: 20px;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .active {
+      display: block;
+    }
+
+    h1 {
+      color: white;
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 12px 22px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    .start-btn,
+    .yes-btn {
+      background-color: #ff2e63;
+      color: white;
+    }
+
+    .no-btn {
+      background-color: #333;
+      color: white;
+      position: absolute;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1 -->
+  <div id="page1" class="page active">
+    <h1>Hi Baby, how are you? 💕</h1>
+    <h1>Can you please click on the start button for me!</h1>
+    <button class="start-btn" onclick="goToPage2()">Start 💖</button>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div id="page2" class="page">
+    <h1>Do you want to be my valentine 💘</h1>
+    <h1>for this year and all the upcoming years?</h1>
+
+    <button class="yes-btn" onclick="goToPage3()">Yes 😍</button>
+    <button class="no-btn" id="noBtn">No 🙈</button>
+  </div>
+
+  <!-- PAGE 3 -->
+  <div id="page3" class="page">
+    <h1>I LOVE YOU A LOT, CUTIPIE! 🥰💖</h1>
+  </div>
+
+  <script>
+    function goToPage2() {
+      page1.classList.remove("active");
+      page2.classList.add("active");
+    }
+
+    function goToPage3() {
+      page2.classList.remove("active");
+      page3.classList.add("active");
+    }
+
+    const noBtn = document.getElementById("noBtn");
+
+    function moveButton() {
+      const maxX = window.innerWidth - 100;
+      const maxY = window.innerHeight - 50;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    // Works on desktop & mobile
+    noBtn.addEventListener("mouseover", moveButton);
+    noBtn.addEventListener("touchstart", moveButton);
+  </script>
+
+</body>
+</html>
